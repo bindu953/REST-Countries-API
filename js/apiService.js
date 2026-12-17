@@ -2,9 +2,53 @@
 
 import { API_KEY, API_URL } from "./config.js";
 
+
+// Cache configuration
+
+const CACHE_KEY = "countriesData";
+
+const CACHE_DURATION = 60 * 60 * 1000;
+
+
 // Fetch all countries from REST API
 
 export async function fetchCountriesData() {
+
+    // Check whether cached data is available
+
+    try {
+
+        const cachedData = sessionStorage.getItem(CACHE_KEY);
+
+        if (cachedData) {
+
+            const cache = JSON.parse(cachedData);
+
+            const cacheAge = Date.now() - cache.timestamp;
+
+            // Check whether cache is still valid
+
+            if (cacheAge < CACHE_DURATION &&
+                Array.isArray(cache.countries)) {
+
+                console.log("Loading countries from cache");
+
+                return cache.countries;
+
+            }
+
+        }
+
+    } catch (error) {
+
+        console.warn("Unable to read cached data:", error.message);
+
+    }
+
+
+    // Fetch from API if cache is unavailable or expired
+
+    console.log("Loading countries from live API");
 
     const allCountries = [];
 
@@ -46,6 +90,30 @@ export async function fetchCountriesData() {
             }
 
         }
+
+
+        // Store country information in sessionStorage
+
+        try {
+
+            sessionStorage.setItem(
+                CACHE_KEY,
+                JSON.stringify({
+                    countries: allCountries,
+                    timestamp: Date.now()
+                })
+            );
+
+            console.log("Country data cached successfully");
+
+        } catch (error) {
+
+            console.warn("Unable to cache country data:", error.message);
+
+        }
+
+
+        // Return all countries
 
         return allCountries;
 
