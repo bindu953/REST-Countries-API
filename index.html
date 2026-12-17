@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon.png">
+
+    <!-- Title of the Page -->
+    <title>REST Countries</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <script type="module" src="./js/script.js"></script>
+
+</head>
+
+<body>
+
+ <!-- HEADER -->
+
+    <header class="shadow-sm">
+
+        <div>
+
+            <h1>
+                Where in the world?
+            </h1>
+                    
+            <button type="button"
+                    id="theme-btn"
+                    class="btn border-0 fw-semibold">
+
+                <i class="fa-regular fa-moon me-2"
+                   aria-hidden="true"></i>
+
+                <span id="theme-text">Dark Mode</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+     <!-- MAIN CONTENT -->
+
+    <main class="container-fluid page-container py-5">
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="d-flex flex-column flex-md-row
+                    justify-content-between gap-4 mb-5">
+
+
+            <!-- SEARCH -->
+
+            <div class="input-group search-container shadow-sm">
+
+                <span class="input-group-text border-0 px-4">
+
+                    <i class="fa-solid fa-magnifying-glass"
+                       aria-hidden="true"></i>
+
+                </span>
+
+                <input type="search"
+                       id="search-input"
+                       class="form-control border-0 py-3"
+                       placeholder="Search for a country..."
+                       aria-label="Search for a country">
+
+            </div>
+
+
+            <!-- REGION FILTER -->
+
+            <select id="region-filter"
+                    class="form-select border-0 shadow-sm py-3"
+                    aria-label="Filter by region">
+
+                <option value="">Filter by Region</option>
+
+                <option value="Africa">Africa</option>
+
+                <option value="Americas">America</option>
+
+                <option value="Asia">Asia</option>
+
+                <option value="Europe">Europe</option>
+
+                <option value="Oceania">Oceania</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- STATUS MESSAGE -->
+
+        <p id="status-message"
+           class="text-center"
+           role="status">
+        </p>
+
+
+        <!-- COUNTRY CARDS -->
+
+        <section id="countries-container"
+                 class="row row-cols-1 row-cols-sm-2
+                        row-cols-lg-3 row-cols-xl-4 g-5"
+                 aria-label="Countries">
+
+            <!-- Countries will be displayed dynamically -->
+
+        </section>
+
+    </main>
+
+
+
+</body>
+</html>
