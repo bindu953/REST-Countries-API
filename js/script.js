@@ -28,6 +28,25 @@ async function initializeApp() {
 
         countries = await fetchCountriesData();
 
+        // Countries with flags
+
+        const countriesWithFlags = countries.filter(country =>
+            country.flag?.url_svg || country.flag?.url_png
+        );
+
+        // Countries without flags
+
+        const countriesWithoutFlags = countries.filter(country =>
+            !country.flag?.url_svg && !country.flag?.url_png
+        );
+
+        // Combine both arrays
+
+        countries = [
+            ...countriesWithFlags,
+            ...countriesWithoutFlags
+        ];
+
         console.log("Total Countries:", countries.length);
 
         displayCountries(countries);
@@ -75,7 +94,7 @@ function filterCountries() {
 
     const filteredCountries = countries.filter(country => {
 
-         const matchesSearch = (country.names?.common || "")
+        const matchesSearch = (country.names?.common || "")
             .toLowerCase()
             .includes(searchTerm);
 
