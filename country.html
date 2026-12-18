@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon.png">
+
+    <!-- Page Title -->
+    <title>Country Details | REST Countries</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- JavaScript -->
+    <script type="module" src="./js/country.js"></script>
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="shadow-sm">
+
+        <div>
+
+            <h1>Where in the world?</h1>
+
+            <!-- Theme Switch Button -->
+
+            <button type="button"
+                    id="theme-btn"
+                    class="btn border-0 fw-semibold">
+
+                <i class="fa-regular fa-moon me-2"
+                   aria-hidden="true"></i>
+
+                <span id="theme-text">Dark Mode</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container-fluid page-container py-5">
+
+        <!-- BACK BUTTON -->
+
+        <a href="./index.html"
+           class="btn back-btn shadow-sm mb-5">
+
+            <i class="fa-solid fa-arrow-left me-2"
+               aria-hidden="true"></i>
+
+            Back
+
+        </a>
+
+
+        <!-- STATUS MESSAGE -->
+
+        <p id="status-message"
+           class="text-center"
+           role="status">
+        </p>
+
+
+        <!-- COUNTRY DETAILS -->
+
+        <section id="country-details"
+                 class="row align-items-center g-4"
+                 aria-label="Country details"
+                 hidden>
+
+
+            <!-- LEFT COLUMN: COUNTRY FLAG -->
+
+            <div class="col-12 col-lg-6">
+
+                <img id="country-flag"
+                     class="details-flag"
+                     alt="">
+
+            </div>
+
+
+            <!-- RIGHT COLUMN: COUNTRY INFORMATION -->
+
+            <div class="col-12 col-lg-6">
+
+
+                <!-- COUNTRY NAME -->
+
+                <h2 id="country-name"
+                    class="fw-bold mb-4">
+                </h2>
+
+
+                <!-- COUNTRY INFORMATION ROW -->
+
+                <div class="row g-4">
+
+
+                    <!-- PRIMARY COUNTRY INFORMATION -->
+
+                    <div id="country-info"
+                         class="col-12 col-md-6">
+
+                        <!-- Country information will be generated dynamically -->
+
+                    </div>
+
+
+                    <!-- ADDITIONAL COUNTRY INFORMATION -->
+
+                    <div id="additional-info"
+                         class="col-12 col-md-6">
+
+                        <!-- Additional information will be generated dynamically -->
+
+                    </div>
+
+                </div>
+
+
+                <!-- BORDER COUNTRIES -->
+
+                <div class="mt-4">
+
+                    <strong>Border Countries:</strong>
+
+                    <div id="border-countries"
+                         class="d-flex flex-wrap gap-2 mt-3">
+
+                        <!-- Border country links will be generated dynamically -->
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
