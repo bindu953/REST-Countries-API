@@ -75,6 +75,10 @@ export async function fetchCountriesData() {
 
             }
 
+            // Convert JSON response into JavaScript object
+
+            const result = await response.json();
+
             const countries = result.data?.objects;
 
             // Validate the API response
