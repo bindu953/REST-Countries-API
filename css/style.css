@@ -6,7 +6,7 @@
     --background-color: #fafafa;
     --element-color: #ffffff;
     --text-color: #111517;
-    --input-color: #858585;
+    --input-color: #6b6b6b;
     --focus-color: #0d6efd;
 }
 
@@ -171,6 +171,12 @@ header h1 {
     object-fit: cover;
 }
 
+/* Missing flag placeholder */
+
+.country-flag[src$="no-flag.jpg"] {
+    object-fit: contain;
+    background-color: var(--element-color);
+}
 
 /* =========================================
    COUNTRY INFORMATION
@@ -295,6 +301,11 @@ header h1 {
     outline-offset: 2px;
 }
 
+.country-card:focus-visible,
+#theme-btn:focus-visible {
+    outline: 2px solid var(--focus-color);
+    outline-offset: 4px;
+}
 
 /* Active Styling */
 
@@ -368,6 +379,23 @@ header h1 {
 
     .search-container {
         max-width: 100%;
+    }
+
+}
+
+/* Reduce animations for accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body,
+    .country-card {
+        transition: none;
+    }
+
+    .country-card:hover,
+    .back-btn:hover,
+    .border-btn:hover {
+        transform: none;
     }
 
 }

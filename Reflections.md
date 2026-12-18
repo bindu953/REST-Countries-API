@@ -11,4 +11,9 @@ I used Bootstrap along with custom CSS to create a responsive layout. Adjusting 
 
 During deployment to GitHub Pages, I encountered an issue where countries loaded locally but failed to load on the published website. Troubleshooting this issue helped me understand CORS restrictions and the importance of configuring allowed hostnames.
 
-Overall, this project improved my problem-solving skills and gave me scope to understand asynchronous JavaScript, DOM manipulation, API integration, and deployment. In the future, I would like to improve API key security add more filtering options, and enhance accessibility. I could improve more on error handling and also can latar work on refactoring the code to TypeScript.
+Overall, this project improved my problem-solving skills and helped me
+better understand asynchronous JavaScript, DOM manipulation, API
+integration, and deployment. In the future, I would like to improve
+API key security, add more filtering options, and enhance accessibility.
+I would also like to improve error handling and eventually refactor
+the application using TypeScript.

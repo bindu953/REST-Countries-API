@@ -26,6 +26,10 @@ async function initializeApp() {
 
         statusMessage.textContent = "Loading countries...";
 
+        // Disable search and filter while loading
+        searchInput.disabled = true;
+        regionFilter.disabled = true;
+
         countries = await fetchCountriesData();
 
         // Countries with flags
@@ -49,7 +53,11 @@ async function initializeApp() {
 
         console.log("Total Countries:", countries.length);
 
-        displayCountries(countries);
+        // Enable search and filter after successful loading
+        searchInput.disabled = false;
+        regionFilter.disabled = false;
+
+        filterCountries();
 
     } catch (error) {
 
@@ -84,13 +92,13 @@ function createInfo(label, value) {
 
 function filterCountries() {
 
-    console.log([...new Set(countries.map(country => country.region))]);
+    //console.log([...new Set(countries.map(country => country.region))]);
 
     const searchTerm = searchInput.value.trim().toLowerCase();
 
     const selectedRegion = regionFilter.value;
 
-    console.log("Selected Region:", selectedRegion);
+    //console.log("Selected Region:", selectedRegion);
 
     const filteredCountries = countries.filter(country => {
 
@@ -107,7 +115,7 @@ function filterCountries() {
 
     });
 
-    console.log("Filtered Countries Count", filteredCountries.length)
+    //console.log("Filtered Countries Count", filteredCountries.length)
 
     displayCountries(filteredCountries);
 
@@ -158,15 +166,17 @@ function displayCountries(countriesList) {
 
         // Country flag
 
+
         const flag = document.createElement("img");
 
         flag.className = "card-img-top country-flag";
 
-        flag.src = country.flag?.url_svg ||
-            country.flag?.url_png ||
-            "./images/no-flag.jpg";
+        const flagUrl = country.flag?.url_svg ||
+            country.flag?.url_png;
 
-        flag.alt = `Flag of ${country.names.common}`;
+        flag.alt = flagUrl
+            ? `Flag of ${country.names.common}`
+            : "Flag not available";
 
         flag.loading = "lazy";
 
@@ -175,10 +185,11 @@ function displayCountries(countriesList) {
         flag.addEventListener("error", () => {
 
             flag.src = "./images/no-flag.jpg";
-
             flag.alt = "Flag not available";
 
         }, { once: true });
+
+        flag.src = flagUrl || "./images/no-flag.jpg";
 
         // Card body
 
@@ -215,7 +226,8 @@ function displayCountries(countriesList) {
         // Country capitals
 
         const capitals = (country.capitals || [])
-            .map(capital => capital.name)
+            .map(capital => capital?.name)
+            .filter(Boolean)
             .join(", ");
 
 
