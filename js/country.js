@@ -87,7 +87,7 @@ function displayCountryDetails(country) {
     }, { once: true });
 
     const flagUrl = country.flag?.url_svg ||
-                    country.flag?.url_png;
+        country.flag?.url_png;
 
     countryFlag.src = flagUrl || "./images/no-flag.jpg";
 
@@ -103,8 +103,8 @@ function displayCountryDetails(country) {
 
     // Native Names
 
-    const nativeNames = Object.values(country.names.native || {})
-        .map(name => name.common)
+    const nativeNames = Object.values(country.names?.native || {})
+        .map(name => name?.common)
         .filter(Boolean)
         .join(", ");
 
@@ -112,7 +112,8 @@ function displayCountryDetails(country) {
     // Capital Cities
 
     const capitals = (country.capitals || [])
-        .map(capital => capital.name)
+        .map(capital => capital?.name)
+        .filter(Boolean)
         .join(", ");
 
 

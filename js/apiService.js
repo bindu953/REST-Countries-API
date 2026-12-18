@@ -75,11 +75,23 @@ export async function fetchCountriesData() {
 
             }
 
-            const result = await response.json();
+            const countries = result.data?.objects;
 
-            const countries = result.data.objects;
+            // Validate the API response
+
+            if (!Array.isArray(countries)) {
+
+                throw new Error("Invalid country data received from API.");
+
+            }
 
             allCountries.push(...countries);
+
+            if (typeof result.data.meta?.more !== "boolean") {
+
+                throw new Error("Invalid pagination information.");
+
+            }
 
             more = result.data.meta.more;
 

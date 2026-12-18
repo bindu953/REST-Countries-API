@@ -19,21 +19,25 @@ const regionFilter = document.getElementById("region-filter");
 let countries = []
 
 // INITIALIZE APPLICATION
+
 async function initializeApp() {
 
     try {
 
-        countries = await fetchCountriesData()
+        statusMessage.textContent = "Loading countries...";
 
-        console.log("Total Countries:", countries.length)
+        countries = await fetchCountriesData();
 
-        console.log(countries)
+        console.log("Total Countries:", countries.length);
 
-        displayCountries(countries)
+        displayCountries(countries);
 
     } catch (error) {
 
-        console.error(error.message)
+        statusMessage.textContent =
+            "Unable to load countries. Please try again later.";
+
+        console.error(error.message);
 
     }
 
@@ -71,21 +75,20 @@ function filterCountries() {
 
     const filteredCountries = countries.filter(country => {
 
-        // Search by country name
-        const matchesSearch = country.names.common
+         const matchesSearch = (country.names?.common || "")
             .toLowerCase()
             .includes(searchTerm);
 
-        // Filter by region
         const matchesRegion =
             selectedRegion === "" ||
-            country.region.toLowerCase() === selectedRegion.toLowerCase();
+            (country.region || "").toLowerCase() ===
+            selectedRegion.toLowerCase();
 
         return matchesSearch && matchesRegion;
 
     });
 
-    console.log("Filtered Countries Count",filteredCountries.length)
+    console.log("Filtered Countries Count", filteredCountries.length)
 
     displayCountries(filteredCountries);
 
