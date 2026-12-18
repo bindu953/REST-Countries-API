@@ -193,6 +193,150 @@ header h1 {
     color: var(--text-color);
 }
 
+/* =========================================
+   COUNTRY DETAILS PAGE
+========================================= */
+
+#country-details {
+    font-size: 16px;
+    color: var(--text-color);
+}
+
+#country-details[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   COUNTRY DETAILS FLAG
+========================================= */
+
+.details-flag {
+    width: 100%;
+    max-height: 400px;
+    object-fit: contain;
+    display: block;
+}
+
+
+/* =========================================
+   COUNTRY NAME
+========================================= */
+
+#country-name {
+    font-size: 32px;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   BACK AND BORDER COUNTRY BUTTONS
+========================================= */
+
+.back-btn,
+.border-btn {
+    background-color: var(--element-color);
+    color: var(--text-color);
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+
+/* Back Button */
+
+.back-btn {
+    padding: 8px 30px;
+    font-size: 16px;
+}
+
+
+/* Border Country Buttons */
+
+.border-btn {
+    padding: 5px 18px;
+    min-width: 95px;
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* Hover Styling */
+
+.back-btn:hover,
+.border-btn:hover {
+    background-color: var(--element-color);
+    color: var(--text-color);
+    transform: translateY(-2px);
+}
+
+
+/* Focus Styling */
+
+.back-btn:focus-visible,
+.border-btn:focus-visible {
+    background-color: var(--element-color);
+    color: var(--text-color);
+    outline: 2px solid var(--focus-color);
+    outline-offset: 2px;
+}
+
+
+/* Active Styling */
+
+.back-btn:active,
+.border-btn:active {
+    background-color: var(--element-color) !important;
+    color: var(--text-color) !important;
+}
+
+
+/* =========================================
+   BORDER COUNTRIES SECTION
+========================================= */
+
+.border-section {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.border-section strong {
+    font-weight: 600;
+}
+
+
+/* =========================================
+   COUNTRY DETAILS RESPONSIVENESS
+========================================= */
+
+@media (max-width: 576px) {
+
+    #country-name {
+        font-size: 24px;
+    }
+
+    .details-flag {
+        max-height: 280px;
+    }
+
+    .border-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .back-btn {
+        padding: 6px 24px;
+        font-size: 14px;
+    }
+
+    .border-btn {
+        font-size: 12px;
+        min-width: 85px;
+    }
+
+}
 
 /* =========================================
    RESPONSIVE STYLING
