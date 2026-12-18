@@ -1,100 +1,164 @@
-# Frontend Mentor - REST Countries API with color theme switcher
 
-![Design preview for the REST Countries API with color theme switcher coding challenge](./design/desktop-preview.jpg)
+# REST Countries API with Color Theme Switcher
 
-## Welcome! 👋
+## Project Overview
 
-Thanks for checking out this front-end coding challenge.
+This project was developed as part of my assessment on HTML, CSS, and JavaScript. I chose the REST Countries API challenge from Frontend Mentor to practice my front-end development skills and learn how to work with a live API.
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+The application allows users to explore countries around the world, search for a specific country, filter countries by region, and view detailed country information. Users can also switch between light and dark themes.
 
-**To do this challenge, you need a good understanding of HTML, CSS, and JavaScript.**
+## Live Demo
 
-## The challenge
+- [Live Website](https://bindu953.github.io/REST-Countries-API/)
+- [GitHub Repository](https://github.com/bindu953/REST-Countries-API)
 
-Your challenge is to integrate with the [REST Countries API](https://restcountries.com) to pull country data and display it like in the designs.
+## Features
 
-You can use any JavaScript framework/library on the front-end such as [React](https://reactjs.org) or [Vue](https://vuejs.org). You also have complete control over which packages you use to do things like make HTTP requests or style your project.
+- Fetch country information dynamically from the live REST Countries API.
+- Display country flags, names, population, regions, and capitals.
+- Search for countries by name.
+- Filter countries by region.
+- View detailed information about a selected country.
+- Navigate between neighboring countries using border country links.
+- Switch between light and dark modes.
+- Save the selected theme using localStorage.
+- Cache country data using sessionStorage for one hour to reduce repeated API calls.
+- Handle missing or broken flag images using a placeholder image.
+- Display appropriate loading and error messages.
+- Responsive design for desktop, tablet, and mobile devices.
 
-Your users should be able to:
+## Technologies Used
 
-- See all countries from the API on the homepage
-- Search for a country using an `input` field
-- Filter countries by region
-- Click on a country to see more detailed information on a separate page
-- Click through to the border countries on the detail page
-- Toggle the color scheme between light and dark mode *(optional)*
+- HTML5
+- CSS3
+- Bootstrap 5
+- JavaScript (ES6+)
+- REST Countries API (v5)
+- Fetch API
+- Font Awesome
+- Google Fonts (Nunito Sans)
+- Git and GitHub
+- GitHub Pages
 
-Want some support on the challenge? [Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+## Project Structure
 
-**⚠️ NOTE ⚠️: Sometimes the REST Countries API can go down. We've added a `data.json` file with all the country data if you prefer to use that instead. However, please be aware that the data in the JSON file might not be up-to-date.**
+```text
+REST-Countries-API/
+│
+├── index.html
+├── country.html
+│
+├── css/
+│   └── style.css
+│
+├── js/
+│   ├── script.js
+│   ├── country.js
+│   ├── apiService.js
+│   ├── config.js
+│   └── theme.js
+│
+├── images/
+│   ├── favicon.png
+│   └── no-flag.jpg
+│
+├── README.md
+└── reflections.md
+```
 
-## Where to find everything
+## File Description
 
-Your task is to build out the project to the designs inside the `/design` folder. 
+| File | Description |
+| --- | --- |
+| index.html | Main page containing country cards, search, and region filter. |
+| country.html | Displays detailed information about a selected country. |
+| style.css | Contains custom styling, theme colors, and responsive design. |
+| script.js | Handles country cards, search, and region filtering. |
+| country.js | Displays country details and border country links. |
+| apiService.js | Handles API requests, pagination, caching, and error handling. |
+| config.js | Contains API configuration. |
+| theme.js | Handles light and dark mode switching and theme preference. |
 
-In this challenge, you will find mobile and desktop designs in light and dark mode color schemes for both pages.
+## How to Run the Project
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+1. Clone the repository.
 
-If you would like the design files (we provide Sketch & Figma versions) to inspect the design in more detail, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+   ```bash
+   git clone https://github.com/bindu953/REST-Countries-API.git
+   ```
 
-There are no assets for this challenge, as the country flags will be pulled from the [REST Countries API](https://restcountries.com) and you can use an icon font library for the icons.
+2. Navigate to the project folder.
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+   ```bash
+   cd REST-Countries-API
+   ```
 
-## Building your project
+3. Open the project in Visual Studio Code.
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+4. Obtain a REST Countries API key and configure the API URL and API key in `js/config.js`.
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+5. Add `localhost` and `127.0.0.1` to the allowed hostnames in the REST Countries API dashboard.
 
-## Deploying your project
+6. Open `index.html` using the Live Server extension in Visual Studio Code.
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+An internet connection and a valid API key are required to retrieve live country data.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+## API Integration
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://medium.com/frontend-mentor/frontend-mentor-trusted-hosting-providers-bf000dfebe).
+This project uses the REST Countries v5 API.
 
-## Create a custom `README.md`
+```text
+https://api.restcountries.com/countries/v5
+```
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+I used the Fetch API with async/await to retrieve country information. Since the API returns data in multiple pages, I implemented pagination using limit and offset to retrieve all available countries.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+I also implemented sessionStorage caching to reduce unnecessary API requests when navigating between the main page and the country details page.
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
 
-## Submitting your solution
+## Accessibility
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://medium.com/frontend-mentor/a-complete-guide-to-submitting-solutions-on-frontend-mentor-ac6384162248) for tips on how to do this.
+I included basic accessibility practices such as:
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+- Semantic HTML elements.
+- Alternative text for flag images.
+- Accessible labels for search and filter controls.
+- Keyboard-accessible links and buttons.
+- Visible focus indicators.
+- Accessible status messages.
 
-## Sharing your solution
+## Challenges and Learnings
 
-There are multiple places you can share your solution:
+While working on this project, I faced challenges with retrieving all countries through pagination, handling missing country information, displaying border countries, and maintaining the selected theme across multiple pages.
 
-1. Share your solution page in the **#finished-projects** channel of the [community](https://www.frontendmentor.io/community). 
-2. Tweet [@frontendmentor](https://twitter.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in the tweet. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on other social channels like LinkedIn.
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+Another challenge was handling CORS restrictions when deploying the application to GitHub Pages. I learned that the deployed hostname needs to be authorized in the REST Countries API settings.
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+This project helped me improve my understanding of API integration, asynchronous JavaScript, DOM manipulation, array methods, JavaScript modules, browser storage, responsive design, and deployment.
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+## Future Improvements
 
-## Got feedback for us?
+- Improve API key security using a backend or serverless function.
+- Add more sorting and filtering options.
+- Add loading skeletons for a better user experience.
+- Improve accessibility and perform more cross-browser testing.
+- Add interactive maps to the country details page.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+## Deployment
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+This application is hosted using GitHub Pages.
 
-**Have fun building!** 🚀
+I used Git and GitHub to manage my source code and track changes throughout the development process.
+
+## Acknowledgments
+
+- [Frontend Mentor](https://www.frontendmentor.io/) - Project challenge and design inspiration.
+- [REST Countries](https://restcountries.com/) - Country information API.
+- [Bootstrap](https://getbootstrap.com/) - Responsive layout and styling.
+- [Font Awesome](https://fontawesome.com/) - Icons.
+- [Google Fonts](https://fonts.google.com/) - Nunito Sans font.
+
+## Author
+
+Hima Danda
+
+Developed as part of my HTML, CSS, and JavaScript assessment.
