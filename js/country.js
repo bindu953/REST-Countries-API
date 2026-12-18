@@ -1,7 +1,7 @@
 // IMPORT MODULES
 
 import { fetchCountriesData } from "./apiService.js";
-
+import "./theme.js";
 
 // DOM ELEMENTS
 
@@ -224,7 +224,7 @@ function displayBorderCountries(borders) {
 
             // Create border country link
 
-            
+
             const link = document.createElement("a");
 
             link.className = "btn border-btn shadow-sm";

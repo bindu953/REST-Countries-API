@@ -1,6 +1,7 @@
 // IMPORT MODULES
 
 import { fetchCountriesData } from "./apiService.js";
+import "./theme.js";
 
 // DOM ELEMENTS
 
@@ -13,12 +14,6 @@ const statusMessage =
 const searchInput = document.getElementById("search-input");
 
 const regionFilter = document.getElementById("region-filter");
-
-const themeToggle = document.getElementById("theme-btn");
-
-const themeText = document.getElementById("theme-text");
-
-const themeIcon = themeToggle.querySelector("i");
 
 // Store all countries
 let countries = []
@@ -228,26 +223,6 @@ function displayCountries(countriesList) {
 
     });
 }
-
-// Switch between light mode and dark mode
-function toggleTheme() {
-
-    document.body.classList.toggle("dark-mode");
-
-    if (document.body.classList.contains("dark-mode")) {
-
-        themeText.textContent = "Light Mode";
-        themeIcon.className = "fa-solid fa-sun";
-
-    } else {
-
-        themeText.textContent = "Dark Mode";
-        themeIcon.className = "fa-regular fa-moon";
-
-    }
-}
-
-themeToggle.addEventListener("click", toggleTheme);
 
 // Search countries while typing
 
